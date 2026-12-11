@@ -37,11 +37,13 @@ namespace ExifToolUI
             var currentCursor = MetadataDataGrid.Cursor;
             MetadataDataGrid.Cursor = Cursors.Wait;
             ExtractButton.IsEnabled = false;
+            SearchButton.IsEnabled = false;
             MetadataDataGrid.ItemsSource = null;
 
             try
             {
                 var exifToolResult = await ExtractExifDataAsync2(FilePathText.Text);
+                SearchButton.IsEnabled = exifToolResult.Tags.Count > 0;
                 MetadataDataGrid.ItemsSource = exifToolResult.Tags;
                 if (!string.IsNullOrEmpty(exifToolResult.Error))
                 {
@@ -121,6 +123,16 @@ namespace ExifToolUI
                 Clipboard.SetText($"{tag.Key}: {tag.Value}");
                 MessageBox.Show($"Copied to clipboard:\n{tag.Key}: {tag.Value}", "Copied", MessageBoxButton.OK, MessageBoxImage.Information);
             }
+        }
+
+        private void MetadataDataGridRow_RightClick(object sender, MouseButtonEventArgs e)
+        {
+            new SearchWindow(MetadataDataGrid.Items) { Owner = Window.GetWindow(this) }.ShowDialog();
+        }
+
+        private void SearchButton_Click(object sender, RoutedEventArgs e)
+        {
+            new SearchWindow(MetadataDataGrid.Items) { Owner = Window.GetWindow(this) }.ShowDialog();
         }
     }
 }
