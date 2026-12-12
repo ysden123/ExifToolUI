@@ -36,5 +36,14 @@ namespace ExifToolUI
                 }
             }
         }
+
+        private void MetadataDataGridRow_DoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (sender is DataGridRow row && row.Item is KeyValuePair<string, string> tag)
+            {
+                Clipboard.SetText($"{tag.Key}: {tag.Value}");
+                MessageBox.Show($"Copied to clipboard:\n{tag.Key}: {tag.Value}", "Copied", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
     }
 }

@@ -49,6 +49,11 @@
                 <DataGridTextColumn Header="Tag" Binding="{Binding Key}" Width="*"/>
                 <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="2*"/>
             </DataGrid.Columns>
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <EventSetter Event="MouseDoubleClick" Handler="MetadataDataGridRow_DoubleClick"/>
+                </Style>
+            </DataGrid.RowStyle>
         </DataGrid>
     </Grid>
 </Window>
